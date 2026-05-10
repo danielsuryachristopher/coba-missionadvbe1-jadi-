@@ -5,13 +5,16 @@ const router = express.Router(); // buat endpoint
 const { 
     index,
     getById, 
-    create
+    create,
+    encryptPassword
     } 
     = require ("../controllers/post.controller.js");
 
 router.get ("/all", index);
 router.get ("/:id", getById);
 router.post ("/",create)
+
+router.post ("/encrypt-password", encryptPassword);
 
 // router.post ("/course", create);
 

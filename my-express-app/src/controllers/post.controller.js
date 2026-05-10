@@ -1,6 +1,7 @@
 
 const knex = require("../models/knex");
 const postModel = require("../models/post");
+const bcrypt = require("bcryptjs");
 
 const create = async (req, res, next) => {
   const { title, content } = req.body;
@@ -32,10 +33,24 @@ const getById = async (req, res, _next) => {
   });
 }
 
+
+const encryptPassword = async (req,res,next) =>{
+  const {password} = req.body;
+  const hashedPassword = await bcrypt.hash (password,10);
+
+  return res.send({
+    message : "Success",
+    data: hashedPassword
+  });
+}
+
+
 module.exports = {
   index,
   getById,
-  create
+  create,
+  encryptPassword
+
 };
 
 // const index = async (_req, res, _next) => {
