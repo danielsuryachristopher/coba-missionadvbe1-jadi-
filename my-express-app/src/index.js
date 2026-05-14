@@ -9,7 +9,13 @@ app.get('/sapaan', (req,res) => {
 }
 )
 
-app.use ("/api/posts", postRouter);
+app.use ("/api/posts", (req, res, next) => {
+
+  console.log("masuk ke api/post");
+  next();
+}, postRouter);
+
+
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
 })

@@ -18,6 +18,7 @@ const create = async (req, res, next) => {
 
 
 const index = async (_req, res, _next) => {
+  console.log("masuk ke contoller post index");
   const post = await knex.select("*").from("posts");
   return res.send({
     message: "Success",
