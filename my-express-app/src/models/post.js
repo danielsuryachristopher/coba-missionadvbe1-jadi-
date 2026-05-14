@@ -20,6 +20,14 @@ const Post = sequelize.define("Post",
             type: DataTypes.TEXT,
             allowNull: false
         },
+        verification_token: {
+            type: DataTypes.TEXT,
+            allowNull: true
+        },
+        is_verified: {
+            type: DataTypes.BOOLEAN,
+            allowNull: true
+        },
         
 
         

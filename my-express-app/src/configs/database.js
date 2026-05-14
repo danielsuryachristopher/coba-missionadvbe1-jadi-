@@ -11,7 +11,7 @@ module.exports = {
       port: '3306',
       user: 'root',
       password: '',
-      database: 'test5',
+      database: 'tabel1',
     },
     migrations: {
       directory: path.join(__dirname, "../database/migrations"),

@@ -1,7 +1,4 @@
 
-
-
-
 const dbConfig = require("../configs/database");
 
 /**

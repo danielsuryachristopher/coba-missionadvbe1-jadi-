@@ -5,9 +5,12 @@
 exports.up = function(knex) {
     return knex.schema.createTable("users", (table) => {
     table.increments("id").primary();
-    table.string("name").notNullable();
+    table.string("fullname").notNullable();
+    table.string("username").notNullable();
     table.string("email").notNullable().unique();
     table.string("password").notNullable();
+    table.string("verification_token").notNullable();
+    table.boolean("is_verified").notNullable();
     table.timestamps(true, true); // created_at and updated_at.
   });
   
