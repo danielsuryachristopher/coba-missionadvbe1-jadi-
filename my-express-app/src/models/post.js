@@ -3,17 +3,36 @@ const { DataTypes } = require("sequelize");
 const sequelize = require("./sequelize");
 
 const Post = sequelize.define("Post", 
-    {
-        title: {
+    {      
+        fullname: {
             type: DataTypes.STRING,
             allowNull: false
         },
-        content: {
+        username: {
+            type: DataTypes.STRING,
+            allowNull: false
+        },
+        password: {
+            type: DataTypes.STRING,
+            allowNull: false
+        },
+        email: {
             type: DataTypes.TEXT,
-            allowNull: true
-        }
+            allowNull: false
+        },
+        
+
+        
+        // title: {
+        //     type: DataTypes.STRING,
+        //     allowNull: false
+        // },
+        // content: {
+        //     type: DataTypes.TEXT,
+        //     allowNull: true
+        // }
     }, {
-        tableName: "posts",
+        tableName: "users",
         timestamps: true,
         createdAt: "created_at",
         updatedAt: "updated_at"
